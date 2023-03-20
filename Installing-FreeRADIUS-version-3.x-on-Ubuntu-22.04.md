@@ -1,5 +1,5 @@
 ### Introduction
-*  Ubuntu 20.04 now comes with a FreeRADIUS 3.x release.
+*  Ubuntu 22.04 now comes with a FreeRADIUS 3.x release.
 
 *  Install FreeRADIUS and MySQL module.
 
@@ -36,7 +36,7 @@ chown freerad. /var/run/freeradius
 *  Configure the site-wide shared secret. This will be the value used by **ALL** `Dynamic Clients`.
 
 ```shell
-sudo vi /etc/freeradius/3.0/sites-enabled/dynamic-clients
+sudo nano /etc/freeradius/3.0/sites-enabled/dynamic-clients
 ```
 *  Look for this part in the file and change FreeRADIUS-Client-Secret to the value you choose to use.
 
@@ -57,7 +57,7 @@ FreeRADIUS-Client-Shortname = "%{Packet-Src-IP-Address}"
 *  Comment out the following two lines in the Systemd unit file
 
 ```shell
-sudo vi /lib/systemd/system/freeradius.service
+sudo nano /lib/systemd/system/freeradius.service
 ```
 *  See this sample to see which two lines to comment out. Failing to do this will result in a broken system with FreeRADIUS not starting up during boot
 
@@ -110,7 +110,7 @@ sudo systemctl status freeradius
 *  Create a file called `/usr/lib/tmpfiles.d/freeradius.conf`.
 
 ```shell
-sudo vi /usr/lib/tmpfiles.d/freeradius.conf
+sudo nano /usr/lib/tmpfiles.d/freeradius.conf
 ```
 *  Add the following line
 ```shell
@@ -140,4 +140,4 @@ sudo cat /etc/sudoers
 *  This will allow the root user in RdCore to **Start** and **Stop** FreeRADIUS service and do on-the-fly activation of debug traces.
 
 ### Next Steps
-*  [Configuring MESHdesk and APdesk](Configuring-MESHdesk-and-APdesk-on-Ubuntu-20.04)
+*  [Configuring MESHdesk and APdesk](Configuring-MESHdesk-and-APdesk-on-Ubuntu-22.04)
