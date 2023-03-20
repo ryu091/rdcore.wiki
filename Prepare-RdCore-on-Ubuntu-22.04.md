@@ -45,20 +45,20 @@ sudo systemctl start nginx
 
 ```shell
 sudo apt-get -y install php-fpm
-sudo systemctl enable php7.4-fpm
-sudo systemctl start php7.4-fpm
+sudo systemctl enable php8.1-fpm
+sudo systemctl start php8.1-fpm
 ```
 ### Modify Nginx to use PHP-FPM
 *  Edit the default server file:
 
 ```shell
-sudo vi /etc/nginx/sites-enabled/default
+sudo nano /etc/nginx/sites-enabled/default
 ```
 *  Add index.php to this line:
 
 ```shell
-#add index.php
-index index.php index.html index.htm;
+#add index.php to the list if you are using PHP
+index index.php index.html index.htm index.nginx-debian.html;
 ```
 
 *  Activate PHP processing by uncommenting the section below. (Note that we use the UNIX socket for better performance)
@@ -70,7 +70,7 @@ location ~ \.php$ {
     include snippets/fastcgi-php.conf;
     #
     #       # With php-fpm (or other unix sockets):
-    fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+	fastcgi_pass unix:/var/run/php/php8.1-fpm.sock;
     #       # With php-cgi (or other tcp sockets):
     #       fastcgi_pass 127.0.0.1:9000;
 }
@@ -96,7 +96,7 @@ sudo systemctl reload nginx
 *  Create an `info.php` file and confirm that it interprets PHP properly
 
 ```shell
-sudo vi /usr/share/nginx/html/info.php
+sudo nano /var/www/html/info.php
 ```
 
 *  Contents:
@@ -123,12 +123,12 @@ sudo systemctl status mariadb
 ```
 
 ### Disable strict mode
-*  With Ubuntu 20.04, the bundled release of MariaDB is at version 10.3 which introduced a few Strict modes which have some problems with RdCore database implementation
-*  We will disable Strict SQL Mode in MariaDB by creating a new file `/etc/mysql/conf.d/disable_strict_mode.cnf`
+*  With Ubuntu 22.04, the bundled release of MariaDB is at version 10.3 which introduced a few Strict modes which have some problems with RADIUSdesk database implementation.
+*  We will disable Strict SQL Mode in MariaDB by creating a new file /etc/mysql/conf.d/disable_strict_mode.cnf
 
 
 ```shell
-sudo vi /etc/mysql/conf.d/disable_strict_mode.cnf
+sudo nano /etc/mysql/conf.d/disable_strict_mode.cnf
 ```
 
 *  Enter these two lines:
@@ -148,7 +148,7 @@ sudo systemctl restart mariadb
 *  Edit the */etc/nginx/sites-available/default* file:
 
 ```shell
-sudo vi /etc/nginx/sites-available/default
+sudo nano /etc/nginx/sites-available/default
 ```
 * Add the following inside the server section:
 
@@ -156,6 +156,17 @@ sudo vi /etc/nginx/sites-available/default
 location ~ ^/cake4/.+\.(jpg|jpeg|gif|png|ico|js|css)$ {
     rewrite ^/cake4/rd_cake/webroot/(.*)$ /cake4/rd_cake/webroot/$1 break;
     rewrite ^/cake4/rd_cake/(.*)$ /cake4/rd_cake/webroot/$1 break;
+    access_log off;
+    expires max;
+    add_header Cache-Control public;
+}
+```
+* Add below only if you require backward compatibility (MESHdesk and APdesk).
+
+```shell
+location ~ ^/cake3/.+\.(jpg|jpeg|gif|png|ico|js|css)$ {
+    rewrite ^/cake3/rd_cake/webroot/(.*)$ /cake3/rd_cake/webroot/$1 break;
+    rewrite ^/cake3/rd_cake/(.*)$ /cake3/rd_cake/webroot/$1 break;
     access_log off;
     expires max;
     add_header Cache-Control public;
