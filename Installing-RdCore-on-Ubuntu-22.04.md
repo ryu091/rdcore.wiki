@@ -13,7 +13,8 @@
 *  Make sure the following packages are installed:
 
 ```shell
-sudo apt-get -y install php-cli php-mysql php-gd php-curl php-xml php-mbstring php-intl git wget
+sudo apt-get -y install php-cli php-mysql php-gd php-curl php-xml php-mbstring php-intl php-sqlite3 git wget
+sudo systemctl restart php8.1-fpm
 ```
 
 *  Check out the **RdCore** git repository.
@@ -32,9 +33,10 @@ sudo git clone https://github.com/RADIUSdesk/rdcore.git
 cd /var/www/html
 sudo ln -s ../rdcore/rd ./rd
 sudo ln -s ../rdcore/cake4 ./cake4
+* If backward compatibility is required for older firmware of MESHdesk
+sudo ln -s ../rdcore/cake4 ./cake3
 sudo ln -s ../rdcore/login ./login
 sudo ln -s ../rdcore/AmpConf/build/production/AmpConf ./conf_dev
-sudo ln -s ../rdcore/login/rd_client/build/production/AmpConf ./usage
 sudo ln -s ../rdcore/cake4/rd_cake/setup/scripts/reporting ./reporting
 ```
 
@@ -86,7 +88,7 @@ sudo mysql -u root rd < /var/www/html/cake4/rd_cake/setup/db/rd.sql
 *  Edit `/etc/nginx/sites-enabled/default`
 
 ```shell
-sudo vi /etc/nginx/sites-enabled/default
+sudo nano /etc/nginx/sites-enabled/default
 ```
 *  Add this once section directly below **server_name** item. (This is so that this rule is 'hit' first for the reporting side. We do not use CakePHP for the reporting anymore due to performance issues.
 
@@ -98,6 +100,14 @@ location /cake4/rd_cake/node-reports/submit_report.json {
 }
 
 ```
+* If you need backward compatibility support (MESHdesk and APdesk) also add this section:
+```shell
+
+location /cake3/rd_cake/node-reports/submit_report.json {
+    try_files $uri $uri/ /reporting/reporting.php;
+}
+
+```
 
 *  Add the following configuration block inside the server section (This you can add towards the end):
 
@@ -105,6 +115,13 @@ location /cake4/rd_cake/node-reports/submit_report.json {
 location /cake4/rd_cake {
    rewrite ^/cake4/rd_cake(.+)$ /cake4/rd_cake/webroot$1 break;
    try_files $uri $uri/ /cake4/rd_cake/index.php$is_args$args;
+}
+```
+
+```shell
+location /cake3/rd_cake {
+   rewrite ^/cake3/rd_cake(.+)$ /cake3/rd_cake/webroot$1 break;
+   try_files $uri $uri/ /cake3/rd_cake/index.php$is_args$args;
 }
 ```
 
@@ -149,4 +166,4 @@ sudo apt-get -y install software-properties-common
 *  https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-20-04
 
 ## Next Steps
-*  [Installing FreeRADIUS](Installing-FreeRADIUS-version-3.x-on-Ubuntu-20.04)
+*  [Installing FreeRADIUS](Installing-FreeRADIUS-version-3.x-on-Ubuntu-22.04)
