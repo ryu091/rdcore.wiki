@@ -140,4 +140,4 @@ sudo cat /etc/sudoers
 *  This will allow the root user in RdCore to **Start** and **Stop** FreeRADIUS service and do on-the-fly activation of debug traces.
 
 ### Next Steps
-*  [Configuring MESHdesk and APdesk](Configuring-MESHdesk-and-APdesk-on-Ubuntu-22.04)
+*  [Configuring MESHdesk and APdesk](Home)
