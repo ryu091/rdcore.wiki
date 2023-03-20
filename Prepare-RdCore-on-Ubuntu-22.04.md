@@ -1,5 +1,5 @@
 ### Install Nginx
-* We assume you have a clean install of Ubuntu 20.04 WITHOUT Apache installed. 
+* We assume you have a clean install of Ubuntu 22.04 WITHOUT Apache installed. 
 * If you have not yet added a **sudo** user add one now.
 
 ```shell
@@ -109,7 +109,7 @@ sudo nano /var/www/html/info.php
 
 ### Install MariaDB
 #### Why MariaDB?
-*  We discovered that the version of MySQL that comes bundled by default with Ubuntu 20.04 are breaking things on RdCore.
+*  We discovered that the version of MySQL that comes bundled by default with Ubuntu 22.04 are breaking things on RdCore.
 *  For this reason we install MariaDB as an alternative.
 *  MariaDB is an open-source relational database management system, commonly used as an alternative for MySQL as the database portion of the popular LAMP (Linux, Apache, MySQL, PHP/Python/Perl) stack
 *  It is intended to be a drop-in replacement for MySQL.
@@ -180,4 +180,4 @@ sudo systemctl reload nginx.service
 ```
 
 ### Next Steps
-*  [Installing RdCore](Installing-RdCore-on-Ubuntu-20.04)
+*  [Installing RdCore](Installing-RdCore-on-Ubuntu-22.04)
